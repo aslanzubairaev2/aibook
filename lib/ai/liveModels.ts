@@ -12,7 +12,10 @@
 // the best model the account actually has access to anyway — this constant
 // only matters as the fallback when that discovery call fails.
 export const DEFAULT_LIVE_MODEL = "gemini-3.8-live";
-export const LIVE_TRANSLATE_MODEL = "gemini-3.5-live-translate-preview";
+// Bumped 2026-12-04: gemini-4-live-translate replaces the 3.5 preview. Same
+// audio rates ($3.50 in / $21.00 out per 1M tokens) and the same
+// translationConfig, with a faster first word and better echo handling.
+export const LIVE_TRANSLATE_MODEL = "gemini-4-live-translate";
 
 export type ListedModel = {
   name?: string;
