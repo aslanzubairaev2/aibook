@@ -32,6 +32,7 @@ const NAV_PARENT: Partial<Record<AppSection, AppSection>> = {
   nouns: "practice",
   otherpos: "practice",
   pronouns: "practice",
+  reflexives: "practice",
   verbpreps: "practice",
   articles: "practice",
   books: "home",

@@ -1,7 +1,7 @@
 export type AppSection =
   | "home" | "discover" | "dictionary" | "practice"
   | "books" | "reader" | "homework"
-  | "cards" | "verbs" | "nouns" | "otherpos" | "pronouns" | "verbpreps" | "articles"
+  | "cards" | "verbs" | "nouns" | "otherpos" | "pronouns" | "reflexives" | "verbpreps" | "articles"
   | "settings" | "auth" | "live-translate";
 
 export type SelectionType = "word" | "phrase" | "sentence";

@@ -4,6 +4,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CHECKS, OUTCOMES, TRAINERS, dayInZone, normalizeEvent, type TrainingEvent } from "./events";
 import { summarizeTraining, type StoredEvent } from "./summary";
+import { reflexiveSummary } from "@/lib/reflexives/stats";
 import { pronounGaps, pronounSummary, type PronounEvent } from "@/lib/pronouns/stats";
 import { pronounFilters, readReviews } from "@/lib/pronouns/store";
 import { grammarSummary, trainerOf, type GrammarEvent } from "@/lib/grammar/stats";
@@ -132,6 +133,7 @@ export async function trainingHistory(admin: SupabaseClient, userId: string, arg
       session_id: e.session_id,
       event_id: e.id,
       client_event_id: e.client_event_id,
+      ...(e.trainer === "reflexive_pronouns" ? { reflexive_task: e.meta } : {}),
       ...(e.trainer === "pronouns" ? { pronoun_task: pronounDetails(e, reviews.filter((r) => r.event_id === e.id)) } : {}),
       ...(trainerOf(e) ? { grammar_task: grammarDetails(e, reviews.filter((r) => r.event_id === e.id)) } : {}),
     })),
@@ -188,6 +190,8 @@ export async function trainingSummary(admin: SupabaseClient, userId: string, arg
   const range = await resolvePeriod(admin, userId, args);
   const { rows, total } = await readAll(admin, userId, range, args);
   const summary = summarizeTraining(rows, { from: range.from, to: range.to, time_zone: range.time_zone });
+  const reflexiveRows = rows.filter((e) => e.trainer === "reflexive_pronouns");
+  const reflexives = reflexiveRows.length || args.trainer === "reflexive_pronouns" ? reflexiveSummary(reflexiveRows) : undefined;
   const pronounRows = rows.filter((e) => e.trainer === "pronouns");
   const pronouns = pronounRows.length || args.trainer === "pronouns"
     ? pronounSummary(pronounRows as unknown as PronounEvent[], await readReviews(admin, userId), pronounFilters(args))
@@ -200,6 +204,7 @@ export async function trainingSummary(admin: SupabaseClient, userId: string, arg
   return {
     ...summary,
     ...(pronouns ? { pronouns } : {}),
+    ...(reflexives ? { reflexive_pronouns: reflexives } : {}),
     ...(Object.keys(grammar).length ? { grammar_trainers: grammar } : {}),
     events_considered: rows.length,
     truncated: total > rows.length,

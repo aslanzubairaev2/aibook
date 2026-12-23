@@ -35,6 +35,7 @@ const loaders = {
   otherPos: () => import("@/components/otherpos/OtherPosView"),
   practice: () => import("@/components/practice/PracticeView"),
   pronouns: () => import("@/components/pronouns/PronounsView"),
+  reflexives: () => import("@/components/reflexives/ReflexiveView"),
   reader: () => import("@/components/reader/ReaderView"),
   settings: () => import("@/components/settings/SettingsView"),
   verbs: () => import("@/components/verbs/VerbsView"),
@@ -54,6 +55,7 @@ export const NounsView = dynamic(() => loaders.nouns().then((m) => m.NounsView),
 export const OtherPosView = dynamic(() => loaders.otherPos().then((m) => m.OtherPosView), { ssr: false, loading: ScreenLoading });
 export const PracticeView = dynamic(() => loaders.practice().then((m) => m.PracticeView), { ssr: false, loading: ScreenLoading });
 export const PronounsView = dynamic(() => loaders.pronouns().then((m) => m.PronounsView), { ssr: false, loading: ScreenLoading });
+export const ReflexiveView = dynamic(() => loaders.reflexives().then((m) => m.ReflexiveView), { ssr: false, loading: ScreenLoading });
 export const ReaderView = dynamic(() => loaders.reader().then((m) => m.ReaderView), { ssr: false, loading: ScreenLoading });
 export const SettingsView = dynamic(() => loaders.settings().then((m) => m.SettingsView), { ssr: false, loading: ScreenLoading });
 export const VerbsView = dynamic(() => loaders.verbs().then((m) => m.VerbsView), { ssr: false, loading: ScreenLoading });

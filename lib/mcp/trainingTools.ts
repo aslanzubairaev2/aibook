@@ -20,7 +20,7 @@ const PERIOD = {
 };
 
 const FILTERS = {
-  trainer: { type: "string", enum: [...TRAINERS], description: "review = «Повторение» flashcards (self-ratings), active = «Активно» written/listening/spoken, nouns = articles/plurals/translations, verbs = forms/conjugations/translations/sentences, adjectives = endings, prepositions = cases" },
+  trainer: { type: "string", enum: [...TRAINERS], description: "review = «Повторение» flashcards (self-ratings), active = «Активно» written/listening/spoken, nouns = articles/plurals/translations, verbs = forms/conjugations/translations/sentences, adjectives = endings, prepositions = cases; reflexive_pronouns = «Возвратные местоимения» (tap/build)" },
   checks: { type: "string", enum: [...CHECKS], description: "What was tested" },
   word: { type: "string", description: "Word or part of it" },
   outcome: { type: "string", enum: [...OUTCOMES] },

@@ -18,6 +18,7 @@ type Props = {
   onOpenNouns: () => void;
   onOpenOtherPos: () => void;
   onOpenPronouns: () => void;
+  onOpenReflexives: () => void;
   onOpenVerbPreps: () => void;
   onOpenArticles: () => void;
 };
@@ -31,7 +32,7 @@ type Props = {
  * material it currently has, read from the caches the screens themselves keep
  * — so the numbers are there instantly and cost no network call.
  */
-export function PracticeView({ cards, profile, onOpenCards, onOpenVerbs, onOpenNouns, onOpenOtherPos, onOpenPronouns, onOpenVerbPreps, onOpenArticles }: Props) {
+export function PracticeView({ cards, profile, onOpenCards, onOpenVerbs, onOpenNouns, onOpenOtherPos, onOpenPronouns, onOpenReflexives, onOpenVerbPreps, onOpenArticles }: Props) {
   // The card module's own boundary for "due today", so this tile and the
   // trainer can never disagree about the number.
   const todayEndTime = useMemo(() => {
@@ -135,6 +136,15 @@ export function PracticeView({ cards, profile, onOpenCards, onOpenVerbs, onOpenN
           <ChevronRight size={20} className="action-card-arrow" />
         </button>
 
+        <button className="action-card pronouns glass-card" onClick={onOpenReflexives} type="button">
+          <span className="action-card-icon"><Repeat size={24} /></span>
+          <span>
+            <span className="action-card-label">Возвратные местоимения</span>
+            <strong className="action-card-title">mich · dich · sich · uns · euch</strong>
+            <span className="action-card-sub">Akkusativ · быстрый выбор и сборка предложения</span>
+          </span>
+          <ChevronRight size={20} className="action-card-arrow" />
+        </button>
         <button className="action-card pronouns glass-card" onClick={onOpenVerbPreps} type="button">
           <span className="action-card-icon"><Signpost size={24} /></span>
           <span>
