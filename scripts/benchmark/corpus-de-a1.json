@@ -1,0 +1,650 @@
+[
+  {
+    "id": "a1-01-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Ich spreche mit ihrem Vater.",
+    "acceptedText": "Ich spreche mit ihrem Vater.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-01-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Ich spreche mit ihren Vater.",
+    "acceptedText": "Ich spreche mit ihrem Vater.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-02-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Er spricht mit seiner Mutter.",
+    "acceptedText": "Er spricht mit seiner Mutter.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-02-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Er spricht mit seine Mutter.",
+    "acceptedText": "Er spricht mit seiner Mutter.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-03-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Wir fahren zu unseren Eltern.",
+    "acceptedText": "Wir fahren zu unseren Eltern.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-03-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Wir fahren zu unsere Eltern.",
+    "acceptedText": "Wir fahren zu unseren Eltern.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-04-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Sie spielt mit eurem Kind.",
+    "acceptedText": "Sie spielt mit eurem Kind.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-04-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Sie spielt mit euren Kind.",
+    "acceptedText": "Sie spielt mit eurem Kind.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-05-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Ich wohne bei meiner Schwester.",
+    "acceptedText": "Ich wohne bei meiner Schwester.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-05-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Ich wohne bei meine Schwester.",
+    "acceptedText": "Ich wohne bei meiner Schwester.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-06-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Morgen gehe ich zu deinem Bruder.",
+    "acceptedText": "Morgen gehe ich zu deinem Bruder.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-06-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Morgen gehe ich zu deinen Bruder.",
+    "acceptedText": "Morgen gehe ich zu deinem Bruder.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-07-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Du arbeitest mit deinem Kollegen.",
+    "acceptedText": "Du arbeitest mit deinem Kollegen.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-07-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Du arbeitest mit deinen Kollegen.",
+    "acceptedText": "Du arbeitest mit deinem Kollegen.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-08-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Sie trifft sich mit ihren Freunden.",
+    "acceptedText": "Sie trifft sich mit ihren Freunden.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-08-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Sie trifft sich mit ihrer Freunden.",
+    "acceptedText": "Sie trifft sich mit ihren Freunden.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-09-correct",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Wir essen mit unseren Kindern.",
+    "acceptedText": "Wir essen mit unseren Kindern.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "mild background noise, no private voices"
+  },
+  {
+    "id": "a1-09-error",
+    "topic": "poss-dat",
+    "mode": "read-controlled",
+    "readText": "Wir essen mit unser Kindern.",
+    "acceptedText": "Wir essen mit unseren Kindern.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "mild background noise, no private voices"
+  },
+  {
+    "id": "a1-10-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Ich sehe ihren Vater.",
+    "acceptedText": "Ich sehe ihren Vater.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-10-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Ich sehe ihrem Vater.",
+    "acceptedText": "Ich sehe ihren Vater.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-11-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Wir besuchen unsere Mutter.",
+    "acceptedText": "Wir besuchen unsere Mutter.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-11-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Wir besuchen unserer Mutter.",
+    "acceptedText": "Wir besuchen unsere Mutter.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-12-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Er sucht seinen Schlüssel.",
+    "acceptedText": "Er sucht seinen Schlüssel.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-12-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Er sucht seinem Schlüssel.",
+    "acceptedText": "Er sucht seinen Schlüssel.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-13-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Sie wartet auf ihren Bruder.",
+    "acceptedText": "Sie wartet auf ihren Bruder.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-13-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Sie wartet auf ihrem Bruder.",
+    "acceptedText": "Sie wartet auf ihren Bruder.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-14-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Ich kaufe Brot für meine Schwester.",
+    "acceptedText": "Ich kaufe Brot für meine Schwester.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-14-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Ich kaufe Brot für meiner Schwester.",
+    "acceptedText": "Ich kaufe Brot für meine Schwester.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-15-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Du siehst eure Kinder.",
+    "acceptedText": "Du siehst eure Kinder.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-15-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Du siehst euren Kinder.",
+    "acceptedText": "Du siehst eure Kinder.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-16-correct",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Ohne deinen Vater gehe ich nicht.",
+    "acceptedText": "Ohne deinen Vater gehe ich nicht.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-16-error",
+    "topic": "poss-akk",
+    "mode": "read-controlled",
+    "readText": "Ohne deinem Vater gehe ich nicht.",
+    "acceptedText": "Ohne deinen Vater gehe ich nicht.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-17-correct",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Ihr Bruder arbeitet heute.",
+    "acceptedText": "Ihr Bruder arbeitet heute.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-17-error",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Ihren Bruder arbeitet heute.",
+    "acceptedText": "Ihr Bruder arbeitet heute.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-18-correct",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Euer Vater kommt morgen.",
+    "acceptedText": "Euer Vater kommt morgen.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "mild background noise, no private voices"
+  },
+  {
+    "id": "a1-18-error",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Eure Vater kommt morgen.",
+    "acceptedText": "Euer Vater kommt morgen.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "mild background noise, no private voices"
+  },
+  {
+    "id": "a1-19-correct",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Seine Mutter ist zu Hause.",
+    "acceptedText": "Seine Mutter ist zu Hause.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-19-error",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Sein Mutter ist zu Hause.",
+    "acceptedText": "Seine Mutter ist zu Hause.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-20-correct",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Unser Kind schläft.",
+    "acceptedText": "Unser Kind schläft.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-20-error",
+    "topic": "poss-nom",
+    "mode": "read-controlled",
+    "readText": "Unsere Kind schläft.",
+    "acceptedText": "Unser Kind schläft.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-21-correct",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Ich sehe ihn.",
+    "acceptedText": "Ich sehe ihn.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-21-error",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Ich sehe ihm.",
+    "acceptedText": "Ich sehe ihn.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-22-correct",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Ich helfe ihm.",
+    "acceptedText": "Ich helfe ihm.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-22-error",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Ich helfe ihn.",
+    "acceptedText": "Ich helfe ihm.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-23-correct",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Er fährt mit ihr.",
+    "acceptedText": "Er fährt mit ihr.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-23-error",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Er fährt mit sie.",
+    "acceptedText": "Er fährt mit ihr.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-24-correct",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Sie hilft uns.",
+    "acceptedText": "Sie hilft uns.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-24-error",
+    "topic": "personal",
+    "mode": "read-controlled",
+    "readText": "Sie hilft wir.",
+    "acceptedText": "Sie hilft uns.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-25-correct",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Ich treffe mich mit Anna.",
+    "acceptedText": "Ich treffe mich mit Anna.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-25-error",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Ich treffe uns mit Anna.",
+    "acceptedText": "Ich treffe mich mit Anna.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-26-correct",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Du ruhst dich aus.",
+    "acceptedText": "Du ruhst dich aus.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-26-error",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Du ruhst sich aus.",
+    "acceptedText": "Du ruhst dich aus.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-27-correct",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Wir ruhen uns aus.",
+    "acceptedText": "Wir ruhen uns aus.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "mild background noise, no private voices"
+  },
+  {
+    "id": "a1-27-error",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Wir ruhen sich aus.",
+    "acceptedText": "Wir ruhen uns aus.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "mild background noise, no private voices"
+  },
+  {
+    "id": "a1-28-correct",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Ihr trefft euch heute.",
+    "acceptedText": "Ihr trefft euch heute.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-28-error",
+    "topic": "reflexive",
+    "mode": "read-controlled",
+    "readText": "Ihr trefft uns heute.",
+    "acceptedText": "Ihr trefft euch heute.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-29-correct",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Gestern habe ich mit ihr gesprochen.",
+    "acceptedText": "Gestern habe ich mit ihr gesprochen.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-29-error",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Gestern bin ich mit ihr gesprochen.",
+    "acceptedText": "Gestern habe ich mit ihr gesprochen.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-30-correct",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Gestern sind wir zu Hause geblieben.",
+    "acceptedText": "Gestern sind wir zu Hause geblieben.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-30-error",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Gestern haben wir zu Hause geblieben.",
+    "acceptedText": "Gestern sind wir zu Hause geblieben.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-31-correct",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Er hat seinem Vater geholfen.",
+    "acceptedText": "Er hat seinem Vater geholfen.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-31-error",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Er hat seinem Vater geholft.",
+    "acceptedText": "Er hat seinem Vater geholfen.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-32-correct",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Heute ruft sie ihren Arzt an.",
+    "acceptedText": "Heute ruft sie ihren Arzt an.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-32-error",
+    "topic": "verb",
+    "mode": "read-controlled",
+    "readText": "Heute ruft sie ihren Arzt.",
+    "acceptedText": "Heute ruft sie ihren Arzt an.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-33-correct",
+    "topic": "weil",
+    "mode": "read-controlled",
+    "readText": "Ich bleibe zu Hause, weil ich arbeiten muss.",
+    "acceptedText": "Ich bleibe zu Hause, weil ich arbeiten muss.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-33-error",
+    "topic": "weil",
+    "mode": "read-controlled",
+    "readText": "Ich bleibe zu Hause, weil ich muss arbeiten.",
+    "acceptedText": "Ich bleibe zu Hause, weil ich arbeiten muss.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-34-correct",
+    "topic": "weil",
+    "mode": "read-controlled",
+    "readText": "Wir fahren morgen, weil wir keine Zeit hatten.",
+    "acceptedText": "Wir fahren morgen, weil wir keine Zeit hatten.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-34-error",
+    "topic": "weil",
+    "mode": "read-controlled",
+    "readText": "Wir fahren morgen, weil wir keine Zeit hatte.",
+    "acceptedText": "Wir fahren morgen, weil wir keine Zeit hatten.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "quiet"
+  },
+  {
+    "id": "a1-35-correct",
+    "topic": "long-pause",
+    "mode": "read-controlled",
+    "readText": "Gestern habe ich ihren Vater gesehen. Danach habe ich mit seiner Tochter gesprochen.",
+    "acceptedText": "Gestern habe ich ihren Vater gesehen. Danach habe ich mit seiner Tochter gesprochen.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "pause 3–5 seconds between sentences"
+  },
+  {
+    "id": "a1-35-error",
+    "topic": "long-pause",
+    "mode": "read-controlled",
+    "readText": "Gestern habe ich ihren Vater gesehen. Danach habe ich mit seiner Tochter sprechen.",
+    "acceptedText": "Gestern habe ich ihren Vater gesehen. Danach habe ich mit seiner Tochter gesprochen.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "pause 3–5 seconds between sentences"
+  },
+  {
+    "id": "a1-36-correct",
+    "topic": "long-pause",
+    "mode": "read-controlled",
+    "readText": "Meine Mutter wartet auf euren Bruder. Wir helfen ihr danach.",
+    "acceptedText": "Meine Mutter wartet auf euren Bruder. Wir helfen ihr danach.",
+    "scriptedLabel": "correct",
+    "recordingCondition": "pause 3–5 seconds between sentences"
+  },
+  {
+    "id": "a1-36-error",
+    "topic": "long-pause",
+    "mode": "read-controlled",
+    "readText": "Meine Mutter wartet auf eurem Bruder. Wir helfen ihr danach.",
+    "acceptedText": "Meine Mutter wartet auf euren Bruder. Wir helfen ihr danach.",
+    "scriptedLabel": "intentional-error",
+    "recordingCondition": "pause 3–5 seconds between sentences"
+  }
+]

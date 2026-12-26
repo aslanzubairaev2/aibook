@@ -23,6 +23,12 @@ export type CapabilityArea = {
 
 export const CAPABILITY_AREAS: CapabilityArea[] = [
   {
+    area: "Daily personal practice",
+    summary: "After a real lesson, submit_daily_lesson stores only structured observed errors and different kinds of evidence. A bounded home practice queue uses recent trainer errors and teacher observations, with repeated retrieval over days. Get_daily_practice reads the current queue. No deck resets; do not record agent test activity as student data.",
+    tools: ["submit_daily_lesson", "get_daily_practice"],
+    say: ["Что повторить сегодня?", "Закрепи ошибки после урока"],
+  },
+  {
     area: "Overview & discovery",
     summary:
       "Where to start. get_overview is the learner's state in one call — languages, deck size, dictionary size, lessons, reading progress. get_capabilities is this map, if you need it again mid-conversation. get_action_history is what this connection has actually changed so far — every add/create/update/delete call, most recent first — useful for checking what you already did before doing it again, or for showing the learner an audit trail.",
@@ -32,7 +38,7 @@ export const CAPABILITY_AREAS: CapabilityArea[] = [
   {
     area: "Flashcards (spaced repetition)",
     summary:
-      "The learner's SM-2 deck («Повторение»). Each card is trained in three independent directions — recognition (see the German, recall the meaning), recall (see the meaning, produce the German) and listening (hear it) — each with its own schedule, so a word can be solid in one direction and shaky in another, and a deck of 100 words is 300 prompts. The app has a second trainer beside it («Активно», a written test), but that one keeps its record on the learner's device and is invisible here.",
+      "The learner's FSRS deck («Повторение»). Each card is trained in three independent directions — recognition (see the German, recall the meaning), recall (see the meaning, produce the German) and listening (hear it) — each with its own schedule, so a word can be solid in one direction and shaky in another, and a deck of 100 words is 300 prompts. The app has a second trainer beside it («Активно», a written test), but that one keeps its record on the learner's device and is invisible here.",
     tools: ["list_flashcards", "add_flashcards", "update_flashcard", "delete_flashcards", "get_study_words"],
     say: [
       "«добавь это в карточки»",
@@ -76,7 +82,7 @@ export const CAPABILITY_AREAS: CapabilityArea[] = [
   {
     area: "Training history («как прошла тренировка»)",
     summary:
-      "Every answer the learner gives in the trainers is recorded as an event (from 2026-10-03; older practice left only counters and is not reconstructed): «Повторение» flashcard self-ratings, «Активно» written/listening/spoken recall, nouns (article, plural, translation, word with article), verbs (Präteritum/Partizip II forms, conjugation by pronoun and tense, translation, a sentence accepted by the tutor), adjective endings, preposition cases. get_training_summary answers «как сегодня прошли артикли и спряжения?» with exact numbers in the learner's own time zone: first-try accuracy, typos apart from errors, corrections after an error, the concrete difficult articles/forms/conjugations with what was answered, repeated errors, a daily trend, and per word which kinds of knowledge hold (translation, article, verb form, conjugation, sentence use) — never one number for all. Self-ratings are never counted as correct answers. get_training_history lists the events with filters and paging. get_progress is the SM-2 schedule; this is what actually happened.",
+      "Every answer the learner gives in the trainers is recorded as an event (from 2026-10-03; older practice left only counters and is not reconstructed): «Повторение» flashcard self-ratings, «Активно» written/listening/spoken recall, nouns (article, plural, translation, word with article), verbs (Präteritum/Partizip II forms, conjugation by pronoun and tense, translation, a sentence accepted by the tutor), adjective endings, preposition cases. get_training_summary answers «как сегодня прошли артикли и спряжения?» with exact numbers in the learner's own time zone: first-try accuracy, typos apart from errors, corrections after an error, the concrete difficult articles/forms/conjugations with what was answered, repeated errors, a daily trend, and per word which kinds of knowledge hold (translation, article, verb form, conjugation, sentence use) — never one number for all. Self-ratings are never counted as correct answers. get_training_history lists the events with filters and paging. get_progress is the FSRS schedule; this is what actually happened.",
     tools: ["get_training_summary", "get_training_history"],
     say: [
       "«как сегодня прошли артикли и спряжения?»",
