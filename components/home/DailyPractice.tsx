@@ -1,5 +1,6 @@
 "use client";
 import { useEffect,useState } from "react";
+import { BookOpenCheck, CheckCircle2, RefreshCw, ChevronRight } from "lucide-react";
 import { useAuth } from "@/lib/auth/useAuth";
 import { sbAuthHeaders } from "@/lib/db/supabase";
 import type { Focus } from "@/lib/dailyPractice/catalog";
@@ -36,19 +37,80 @@ function DailyPracticeForUser({userId}:{userId:string}){
     setPlan({...plan,groups:plan.groups.map(g=>g.focus!==task.focus?g:{...g,items:g.items.map(i=>i.slot===task.slot?{...i,outcome:f.outcome,response_mode:f.response_mode}:i)})});
    }catch{setRequestError(true)}finally{setPending(false)}
  }
- return <section className="asm-home daily-practice" aria-label="Что повторить сегодня" style={{padding:16,marginBottom:16}}>
-  <h2 className="asm-home-title">Что повторить сегодня <button type="button" className="asm-home-all" disabled={pending||!!feedback||!!answer} onClick={()=>setReload(x=>x+1)}>Обновить</button></h2>
-  <p className="asm-muted">10–15 минут · ошибки из уроков и практики, без всей очереди слов.</p>
-  {failed?<><p role="status">План недоступен.</p><button type="button" onClick={()=>{setFailed(false);setReload(x=>x+1)}}>Повторить загрузку</button></>:!plan?<p role="status">Загрузка…</p>:items.length===0?<p>Пока нет ошибок для повторения. После урока здесь появятся короткие задания.</p>:<>
-   <p>{done} / {items.length} · {items.filter(i=>i.outcome==="correct"&&i.response_mode!=="quick").length} самостоятельно верно</p>
-   {feedback?<div role="status"><p>{feedback.outcome==="correct"?"Верно!":feedback.outcome==="assisted"?"Ответ с подсказкой":"Пока не получилось."}</p><strong>{feedback.expected}</strong><p><button type="button" onClick={()=>{setFeedback(null);setAnswer("");setQuick(false);setReload(x=>x+1)}}>Дальше</button></p></div>:
-     task?<form onSubmit={e=>{e.preventDefault();void submit()}}>
-       <p className="asm-muted">{task.label} · {task.reason}</p><label htmlFor="daily-answer" style={{display:"block",fontWeight:600,marginBottom:8}}>{task.prompt}</label>
-       {task.options&&<button type="button" disabled={pending} onClick={()=>{setQuick(x=>!x);setAnswer("")}}>{quick?"Написать ответ":"Быстрый выбор"}</button>}
-       {quick&&task.options?<div style={{display:"grid",gap:8,marginTop:8}}>{task.options.map(option=><button type="button" key={option} disabled={pending} onClick={()=>void submit(false,option)}>{option}</button>)}</div>:<input id="daily-answer" value={answer} onChange={e=>setAnswer(e.target.value)} autoComplete="off" autoCorrect="off" spellCheck={false} disabled={pending} placeholder="Ответ по-немецки" style={{width:"100%",padding:12,border:"1px solid currentColor",borderRadius:8,background:"transparent",color:"inherit",boxSizing:"border-box"}}/>}
-       <div style={{display:"flex",gap:12,flexWrap:"wrap",paddingTop:12}}><button type="submit" disabled={pending||quick||!answer.trim()}>Проверить</button><button type="button" disabled={pending} onClick={()=>void submit(true)}>Показать ответ</button></div>
-       {requestError&&<p role="alert">Ответ не подтверждён. Попробуйте снова.</p>}
-     </form>:<p role="status">На сегодня всё. Следующая проверка по результатам — завтра или позже.</p>}
-  </>}
- </section>
+ const independent=items.filter(i=>i.outcome==="correct"&&i.response_mode!=="quick").length;
+ const feedbackClass=feedback?.outcome==="correct"?"is-correct":feedback?.outcome==="assisted"?"is-partial":"is-incorrect";
+ return (
+  <section className="today-plan daily-practice" aria-labelledby="daily-practice-heading">
+   <header className="daily-practice-head">
+    <span className="today-plan-icon"><BookOpenCheck size={19} aria-hidden="true" /></span>
+    <div className="daily-practice-heading">
+     <h2 id="daily-practice-heading">Что повторить сегодня</h2>
+     <p>10–15 минут · ошибки из уроков и практики</p>
+    </div>
+    <button type="button" className="asm-btn daily-practice-refresh" aria-label="Обновить план занятий" title="Обновить план занятий" disabled={pending||!!feedback||!!answer} onClick={()=>{setQuick(false);setReload(x=>x+1)}}>
+     <RefreshCw size={17} aria-hidden="true" />
+    </button>
+   </header>
+   <div className="daily-practice-body">
+    {failed ? (
+     <div className="daily-practice-empty" role="status">
+      <p>План недоступен. Попробуй загрузить его ещё раз.</p>
+      <button type="button" className="asm-btn" onClick={()=>{setFailed(false);setReload(x=>x+1)}}>Повторить загрузку</button>
+     </div>
+    ) : !plan ? (
+     <p className="daily-practice-empty" role="status">Загрузка плана…</p>
+    ) : items.length===0 ? (
+     <div className="daily-practice-empty" role="status">
+      <strong>Сегодня пока нечего повторять</strong>
+      <p>После урока здесь появятся короткие задания на твои ошибки. Старые карточки остаются в тренажёрах ниже.</p>
+     </div>
+    ) : (
+     <>
+      <div className="daily-practice-progress">
+       <div className="daily-practice-progress-line">
+        <span>Выполнено <strong>{done} / {items.length}</strong></span>
+        <span>Самостоятельно: <strong>{independent}</strong></span>
+       </div>
+       <div className="asm-progress" role="progressbar" aria-label="Выполнено заданий" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={done}><span style={{width:100*done/items.length+"%"}} /></div>
+      </div>
+      {feedback ? (
+       <div className={"asm-feedback daily-practice-feedback "+feedbackClass} role="status">
+        <strong className="asm-feedback-head">{feedback.outcome==="correct"?"Верно!":feedback.outcome==="assisted"?"Ответ с подсказкой":"Пока не получилось."}</strong>
+        <p className="daily-practice-expected" lang="de">{feedback.expected}</p>
+        <div className="asm-item-actions"><button type="button" className="asm-btn asm-btn-primary" onClick={()=>{setFeedback(null);setAnswer("");setQuick(false);setReload(x=>x+1)}}>Дальше <ChevronRight size={17} aria-hidden="true" /></button></div>
+       </div>
+      ) : task ? (
+       <form className="daily-practice-task" onSubmit={e=>{e.preventDefault();void submit()}}>
+        <div className="daily-practice-focus"><span>{task.label}</span><span>{task.reason}</span></div>
+        {quick && task.options ? <p className="daily-practice-prompt" id="daily-prompt">{task.prompt}</p> : <label className="daily-practice-prompt" htmlFor="daily-answer">{task.prompt}</label>}
+        {task.options&&(
+         <div className="daily-practice-modes" role="group" aria-label="Режим ответа">
+          <button type="button" className={"asm-block"+(!quick?" is-active":"")} aria-pressed={!quick} disabled={pending} onClick={()=>{setQuick(false)}}>Письменно</button>
+          <button type="button" className={"asm-block"+(quick?" is-active":"")} aria-pressed={quick} disabled={pending} onClick={()=>{setQuick(true);setAnswer("")}}>Быстрый выбор</button>
+         </div>
+        )}
+        {quick&&task.options?(
+         <div className="asm-options" role="group" aria-labelledby="daily-prompt">
+          {task.options.map(option=><button type="button" className="asm-option" key={option} disabled={pending} lang="de" onClick={()=>void submit(false,option)}><span className="asm-option-mark" aria-hidden="true" />{option}</button>)}
+         </div>
+        ):(
+         <input className="asm-input" name="answer" id="daily-answer" value={answer} onChange={e=>setAnswer(e.target.value)} autoComplete="off" autoCorrect="off" spellCheck={false} disabled={pending} placeholder="Ответ по-немецки…" lang="de"/>
+        )}
+        <div className="asm-item-actions daily-practice-actions">
+         {!quick&&<button type="submit" className="asm-btn asm-btn-primary" disabled={pending||!answer.trim()}>{pending?"Проверяем…":"Проверить"}</button>}
+         <button type="button" className="asm-btn" disabled={pending} onClick={()=>void submit(true)}>Показать ответ</button>
+        </div>
+        {requestError&&<p className="asm-status is-wrong" role="alert">Ответ не сохранился. Попробуй ещё раз.</p>}
+       </form>
+      ):(
+       <div className="daily-practice-empty daily-practice-complete" role="status">
+        <CheckCircle2 size={26} aria-hidden="true" />
+        <div><strong>На сегодня всё!</strong><p>Следующая проверка по результатам — завтра или позже.</p></div>
+       </div>
+      )}
+     </>
+    )}
+   </div>
+  </section>
+ );
 }

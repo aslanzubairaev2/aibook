@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Languages, Phone } from "lucide-react";
+import { ChevronRight, Languages, Phone, Layers } from "lucide-react";
 import { TestsList } from "@/components/assessment/TestsList";
 import { DailyPractice } from "@/components/home/DailyPractice";
 import { TodayPlan } from "@/components/home/TodayPlan";
@@ -38,16 +38,19 @@ export function HomeDashboard({ cards, books, profile, progressRevision, onOpenT
       {profile.targetLanguage === "de" && profile.nativeLanguage === "ru" && <DailyPractice />}
 
       <details className="daily-practice-extra" open={profile.targetLanguage !== "de" || profile.nativeLanguage !== "ru"}>
-        <summary style={{cursor:"pointer",marginBottom:12}}>Все тренажёры и карточки</summary>
-      <TodayPlan
-        cards={cards}
-        books={books}
-        profile={profile}
-        revision={progressRevision}
-        onOpenTrainer={onOpenTrainer}
-        onOpenBook={onOpenBook}
-      />
-
+        <summary className="daily-practice-extra-summary today-plan-row">
+          <span className="today-plan-icon"><Layers size={18} aria-hidden="true" /></span>
+          <span className="today-plan-text"><span className="today-plan-name">Все тренажёры и карточки</span><span className="today-plan-note">Обычная практика и очередь слов</span></span>
+          <ChevronRight size={18} className="today-plan-arrow daily-practice-extra-arrow" aria-hidden="true" />
+        </summary>
+        <TodayPlan
+          cards={cards}
+          books={books}
+          profile={profile}
+          revision={progressRevision}
+          onOpenTrainer={onOpenTrainer}
+          onOpenBook={onOpenBook}
+        />
       </details>
 
       <button className="live-translate-home-card" onClick={onOpenLiveTranslate} type="button">

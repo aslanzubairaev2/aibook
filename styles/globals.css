@@ -769,6 +769,78 @@ textarea,
 .today-plan-arrow { color: var(--text-muted); }
 .today-plan-foot { margin: 0; padding: 9px 16px 11px; border-top: 1px solid rgba(240, 230, 211, 0.06); font-size: 11px; color: var(--text-muted); }
 
+/* Personalized home practice: the Today card and assessment controls share the
+   existing warm dark/gold tokens. Only layout and spacing are specific here. */
+.daily-practice-head {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 12px; padding: 16px; border-bottom: 1px solid var(--border);
+}
+.daily-practice-heading { min-width: 0; }
+.daily-practice-heading h2 { font-size: 17px; line-height: 1.25; font-weight: 750; text-wrap: balance; color: var(--surface); }
+.daily-practice-heading p { font-size: 12px; color: var(--surface-dim); line-height: 1.4; margin-top: 4px; }
+.daily-practice-refresh.asm-btn { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; min-height: 44px; color: var(--accent); }
+.daily-practice-body { display: grid; gap: 16px; padding: 16px; min-width: 0; }
+.daily-practice-progress { display: grid; gap: 7px; }
+.daily-practice .asm-progress > span { transition: none; }
+.daily-practice-progress-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 12px; color: var(--surface-dim); font-variant-numeric: tabular-nums; }
+.daily-practice-progress-line strong { color: var(--accent-bright); font-weight: 700; }
+.daily-practice-task { display: grid; gap: 12px; min-width: 0; }
+.daily-practice-focus { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--surface-dim); }
+.daily-practice-focus > span:first-child { color: var(--accent); font-weight: 700; }
+.daily-practice-focus > span + span::before { content: "·"; padding-right: 8px; }
+.daily-practice-prompt { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--surface); overflow-wrap: anywhere; }
+.daily-practice-modes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.daily-practice .asm-block { min-height: 44px; white-space: normal; color: var(--surface-dim); }
+.daily-practice .asm-block.is-active { color: var(--accent-bright); }
+.daily-practice .asm-input { min-width: 0; min-height: 44px; }
+.daily-practice .asm-option { min-height: 44px; overflow-wrap: anywhere; }
+.daily-practice .asm-item-actions { margin-top: 0; }
+.daily-practice .asm-btn { min-height: 44px; justify-content: center; }
+.daily-practice-actions > .asm-btn { flex: 1 1 auto; }
+.daily-practice .asm-btn:not(:disabled):hover,
+.daily-practice .asm-block:not(:disabled):hover,
+.daily-practice .asm-option:not(:disabled):hover { border-color: var(--accent); }
+.daily-practice .asm-btn-primary:not(:disabled):hover { background: var(--accent-bright); }
+.daily-practice :is(button,input):focus-visible,
+.daily-practice-extra-summary:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -2px; }
+.daily-practice :is(button), .daily-practice-extra-summary { touch-action: manipulation; }
+.daily-practice .asm-feedback { margin: 0; padding: 12px; border: 1px solid var(--border); overflow-wrap: anywhere; }
+.daily-practice .daily-practice-expected { margin: 8px 0 12px; color: var(--surface); font-size: 18px; font-weight: 700; }
+.daily-practice-empty { display: grid; gap: 8px; color: var(--surface-dim); font-size: 14px; line-height: 1.5; }
+.daily-practice-empty strong { color: var(--surface); font-weight: 700; }
+.daily-practice-empty .asm-btn { justify-self: start; }
+.daily-practice-complete { grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 10px; }
+.daily-practice-complete > svg { color: var(--green); }
+.daily-practice-complete p { margin-top: 4px; }
+
+/* The old review queue is a disclosure, presented as the same trainer row. */
+.daily-practice-extra { margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-elevated); overflow: hidden; }
+.daily-practice-extra > .daily-practice-extra-summary { grid-template-columns: auto minmax(0,1fr) auto; border: 0; padding: 12px 16px; cursor: pointer; list-style: none; }
+.daily-practice-extra-summary::-webkit-details-marker { display: none; }
+.daily-practice-extra-summary::marker { content: ""; }
+.daily-practice-extra-summary .today-plan-name,
+.daily-practice-extra-summary .today-plan-note { white-space: normal; }
+.daily-practice-extra-summary .today-plan-note { color: var(--surface-dim); }
+.daily-practice-extra[open] .daily-practice-extra-arrow { transform: rotate(90deg); }
+.daily-practice-extra > .today-plan { margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: var(--bg-secondary); }
+
+.integration-results { display: grid; gap: 8px; min-width: 0; }
+.integration-results:empty { display: none; }
+.integration-results .setting-row-main .setting-row-value { display: block; overflow: visible; font-size: 14px; font-weight: 500; color: var(--surface-dim); }
+.integration-results .setting-row-label { font-weight: 700; color: var(--surface); overflow-wrap: anywhere; }
+.integration-results .integration-health { font-size: 13px; font-weight: 600; color: var(--surface-dim); }
+.integration-results .integration-health.is-ok { color: var(--green); }
+.integration-results .integration-health.is-wrong { color: var(--red); }
+.integration-results .integration-error { color: var(--red); font-size: 13px; margin-top: 4px; }
+.integration-status .voice-sample-btn { min-height: 44px; }
+.integration-status .voice-sample-btn:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+@media (max-width: 380px) {
+  .daily-practice-head { gap: 9px; padding: 12px; }
+  .daily-practice-body { padding: 12px; }
+  .daily-practice-heading h2 { font-size: 16px; }
+}
+
 .home-header {
   display: flex;
   align-items: center;
