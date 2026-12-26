@@ -107,7 +107,7 @@ export function azureLocale(lang: string): string {
 }
 
 /** Is the key accepted? Uses the token endpoint, which costs nothing. */
-export async function checkSpeechService() {
+export async function checkSpeechService(signal = AbortSignal.timeout(6000)) {
   const config = speechConfig();
   const base = {
     provider: "Azure AI Speech — Pronunciation Assessment",
@@ -122,6 +122,7 @@ export async function checkSpeechService() {
     const response = await fetch(`https://${config.region}.api.cognitive.microsoft.com/sts/v1.0/issueToken`, {
       method: "POST",
       headers: { "Ocp-Apim-Subscription-Key": config.key, "Content-Length": "0" },
+      signal,
     });
     if (response.ok) return { ...base, ok: true, error: null };
     return {

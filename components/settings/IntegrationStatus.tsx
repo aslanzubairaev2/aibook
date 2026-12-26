@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { sbAuthHeaders } from "@/lib/db/supabase";
-type Status = { commit: string; mcp: string; integrations: { name: string; configured: boolean; model: string; health: string; quota: null }[] };
+type Status = { commit: string; mcp: string; integrations: { name: string; configured: boolean; model: string; health: "confirmed" | "failed" | "not_tested"; error: string | null; quota: null }[] };
 export function IntegrationStatus() {
   const [data, setData] = useState<Status | null>(null);
   const [error, setError] = useState(false);
@@ -23,8 +23,8 @@ export function IntegrationStatus() {
       <div role="status" aria-live="polite">
         {error && <div className="setting-row">Статус недоступен. Требуется вход владельца.</div>}
         {data && <>
-          <div className="setting-row"><div className="setting-row-main"><div className="setting-row-label">Версия: {data.commit} / MCP {data.mcp}</div><div className="setting-row-value">Наличие ключей, не проверка соединения. Квоты неизвестны. Платные запросы не выполнялись.</div></div></div>
-          {data.integrations.map(item => <div key={item.name} className="setting-row"><div className="setting-row-main"><div className="setting-row-label">{item.name}</div><div className="setting-row-value">{item.model}</div></div><div className="setting-row-value">{item.configured ? "Настроено" : "Нет настройки"}</div></div>)}
+          <div className="setting-row"><div className="setting-row-main"><div className="setting-row-label">Версия: {data.commit} / MCP {data.mcp}</div><div className="setting-row-value">Подтверждение означает доступ к служебному API, не проверку генерации. Квоты неизвестны. Платные запросы не выполнялись.</div></div></div>
+          {data.integrations.map(item => <div key={item.name} className="setting-row"><div className="setting-row-main"><div className="setting-row-label">{item.name}</div><div className="setting-row-value">{item.model}{item.error && <div role="alert">{item.error}</div>}</div></div><div className="setting-row-value">{!item.configured ? "Нет настройки" : item.health === "confirmed" ? "Связь подтверждена" : item.health === "failed" ? "Ошибка связи" : "Настроено, не проверено"}</div></div>)}
         </>}
       </div>
     </div>
