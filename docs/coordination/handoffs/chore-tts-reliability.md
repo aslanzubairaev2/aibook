@@ -13,5 +13,11 @@
 
 ## Проверки
 - `npm test` 631/631 passed, `npx tsc --noEmit` passed после обновления проверки. Ранее build passed (до финального расширения панели), повтор на объединенном commit нужен.
-- `npm run lint` failed: 74 errors/35 warnings в существующем коде, включая прежние SettingsView effects; новых ошибок в добавленных файлах не выявлено этой проверкой (до второго commit). 
+- `npm run lint` failed: 74 errors/35 warnings в существующем коде, включая прежние SettingsView effects; новых ошибок в добавленных файлах не выявлено этой проверкой (до второго commit).
 - Реальные платные вызовы не делались. Preview URL не создавался. Проверить UI и качество озвучки отдельно. Документация: Google deprecations, Deepgram Flux batch and voice catalog, Cartesia Sonic 3.6; версия 3.1 earliest retirement 30 января 2027.
+
+### Follow-up
+- Gemini Settings now has a localized, explicit Auto option first, including if catalogue request fails; legacy 3.1 selection displays Auto and uses the same resolved model for server/browser cache keys. Explicit saved models remain visible even if the provider catalogue omits them. Assessment multi-speaker Flash remains untouched.
+- Deepgram official batch v2 [API reference](https://developers.deepgram.com/reference/speak/v-2/audio/generate) and [migration guide](https://developers.deepgram.com/docs/migrating-from-azure-to-deepgram) confirm the existing binary raw PCM request: linear16, sample_rate=24000, container=none; no callback. German Moritz model is [documented](https://developers.deepgram.com/docs/flux-tts/voices).
+- ElevenLabs dynamic catalogue includes eligible account models, including [v4/v4 Turbo](https://elevenlabs.io/docs/overview/models), without hardcoding availability. Flash v2.5 stays default because provider documents its 50% lower API character price.
+- Speechify [host retirement Jan 19](https://docs.speechify.ai/build/changelog/2026/10/17): use api.speechify.ai, same keys and response format. Retired simba-multilingual moves to Simba 3.5 (already billed as 3.5 since Nov 21); retain cheaper Simba 3.0 for German and its five other supported languages, since [3.5 costs more](https://docs.speechify.ai/build/changelog/2026/11/9).

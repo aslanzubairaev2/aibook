@@ -37,9 +37,9 @@ test("picks Simba 3.0 for the languages it covers", () => {
   }
 });
 
-test("falls to Simba Multilingual outside the Simba 3.0 set", () => {
+test("falls to Simba 3.5 outside the lower-cost Simba 3.0 set", () => {
   for (const lang of ["ru", "ja", "pl", "tr", "zh"]) {
-    assert.equal(getSpeechifyModel(lang), "simba-multilingual", lang);
+    assert.equal(getSpeechifyModel(lang), "simba-3.5", lang);
   }
 });
 
@@ -305,7 +305,11 @@ test("only the engines that take direction expire on a style change", () => {
 
 
 test("automatic Gemini routing and Deepgram model isolation", async () => {
-  const { resolveGeminiTtsModel, GEMINI_TTS_MODEL, GEMINI_TTS_LITE_MODEL, GEMINI_TTS_FALLBACK_MODELS, getDeepgramTtsModel, getDeepgramTtsEndpoint } = await import("./ttsProviders.ts");
+  const { getGeminiTtsSetting, resolveGeminiTtsModel, GEMINI_TTS_MODEL, GEMINI_TTS_LITE_MODEL, GEMINI_TTS_FALLBACK_MODELS, getDeepgramTtsModel, getDeepgramTtsEndpoint } = await import("./ttsProviders.ts");
+  assert.equal(getGeminiTtsSetting(undefined), "auto");
+  assert.equal(getGeminiTtsSetting("gemini-3.1-flash-tts-preview"), "auto");
+  assert.equal(getGeminiTtsSetting(GEMINI_TTS_MODEL), GEMINI_TTS_MODEL);
+  assert.equal(resolveGeminiTtsModel("ihrem Bruder", "auto"), GEMINI_TTS_LITE_MODEL);
   assert.equal(resolveGeminiTtsModel("ihrem Bruder"), GEMINI_TTS_LITE_MODEL);
   assert.equal(resolveGeminiTtsModel("Ein langer Text. ".repeat(20)), GEMINI_TTS_MODEL);
   assert.equal(resolveGeminiTtsModel("Hallo", GEMINI_TTS_MODEL), GEMINI_TTS_MODEL);

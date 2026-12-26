@@ -1108,7 +1108,7 @@ async function speakWithSpeechify(text: string, lang: string, fresh: boolean, lo
     console.warn("Speechify cache row was not readable WAV; re-synthesising");
   }
 
-  const response = await fetch("https://api.sws.speechify.com/v1/audio/speech", {
+  const response = await fetch("https://api.speechify.ai/v1/audio/speech", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${apiKey}`,

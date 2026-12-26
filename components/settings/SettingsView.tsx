@@ -15,6 +15,7 @@ import { getLastTtsError, getVoiceSample, speak } from "@/lib/tts";
 import { useAuth } from "@/lib/auth/useAuth";
 import {
   getAvailableTtsProviders,
+  getGeminiTtsSetting,
   getStaticTtsVoices,
   getTtsProviderLabel,
   supportsModelChoice,
@@ -234,7 +235,15 @@ export function SettingsView({ profile, onProfileChange, onNavigate }: Props) {
   // An engine's stored model may not be one it still offers; fall back to
   // whatever the provider named first rather than showing an empty box.
   const storedModel = profile.ttsModels?.[activeProvider];
-  const selectedModel = models.some((m) => m.id === storedModel) ? storedModel! : activeProvider === "gemini" ? "auto" : models[0]?.id ?? "";
+  const selectedModel = activeProvider === "gemini"
+    ? getGeminiTtsSetting(storedModel)
+    : models.some((m) => m.id === storedModel) ? storedModel! : models[0]?.id ?? "";
+  const modelOptions: TtsModelOption[] = activeProvider === "gemini" ? [
+    { id: "auto", name: "Авто: короткие — Lite, длинные — Flash", description: "Автоматический выбор модели по длине текста" },
+    ...(selectedModel !== "auto" && !models.some(m => m.id === selectedModel)
+      ? [{ id: selectedModel, name: selectedModel, unverified: true }] : []),
+    ...models.filter(m => m.id !== "auto"),
+  ] : models;
 
   /** Remember the model for this engine, and let the sample prove the change. */
   async function setModel(modelId: string) {
@@ -532,18 +541,17 @@ export function SettingsView({ profile, onProfileChange, onNavigate }: Props) {
             <div className="setting-row-main">
               <div className="setting-row-label">Модель</div>
               <div className="setting-row-value">
-                {modelsError ?? (modelsLoading ? "Загружаю…" : modelDescription(models, selectedModel, modelsNote))}
+                {modelsError ?? (modelsLoading ? "Загружаю…" : modelDescription(modelOptions, selectedModel, modelsNote))}
               </div>
             </div>
             <select
               className="lang-select"
               value={selectedModel}
-              disabled={modelsLoading || models.length === 0}
+              disabled={activeProvider !== "gemini" && (modelsLoading || modelOptions.length === 0)}
               onChange={(e) => void setModel(e.target.value)}
             >
-              {activeProvider === "gemini" && <option value="auto">Auto (Flash-Lite / Flash)</option>}
-              {models.length === 0 && <option value="">—</option>}
-              {models.map((model) => (
+              {modelOptions.length === 0 && <option value="">—</option>}
+              {modelOptions.map((model) => (
                 <option key={model.id} value={model.id}>
                   {model.name}{model.unverified ? " ?" : ""}
                 </option>

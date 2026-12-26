@@ -39,7 +39,7 @@ async function readStatus() {
       entry("Cartesia", present("CARTESIA_API_KEY"), CARTESIA_MODEL),
       entry("ElevenLabs", present("ELEVENLABS_API_KEY") || present("ELVENLABS_API_KEY"), ELEVENLABS_MODEL),
       entry("Inworld", present("INWORLD_API_KEY"), INWORLD_MODEL),
-      entry("Speechify", present("SPEECHIFY_API_KEY", "SPEECHIFY_VOICE_ID"), "Simba 3.0"),
+      entry("Speechify", present("SPEECHIFY_API_KEY", "SPEECHIFY_VOICE_ID"), "Simba 3.0 / 3.5"),
       entry("OpenAI", present("GPT_API_KEY") || present("OPENAI_API_KEY"), OPENAI_TTS_MODEL),
       entry("Supabase", present("NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"), "Database"),
       entry("YouTube", present("GCP_YOUTUBE_API_KEY"), "Data API"),

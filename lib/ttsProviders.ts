@@ -65,10 +65,12 @@ export function isDeepgramTtsSupported(lang: string) {
 //
 // Simba 3.2 tops the quality leaderboards but is English-only: a non-English
 // request to it is rejected outright. Simba 3.0 is the streaming-native model
-// for the handful of European languages it covers, and Simba Multilingual is
-// the catch-all for everything else. Pick by language rather than making the
+// for the handful of European languages it covers, and Simba 3.5 is
+// the supported replacement for the retired multilingual model. Pick by language rather than making the
 // learner understand the difference.
 
+// Retain the cheaper 3.0 for its six supported languages. The legacy multilingual
+// model was retired on modern API versions and billed as 3.5 on older versions.
 const SIMBA_3_LANGUAGES = new Set(["en", "de", "es", "fr", "it", "pt"]);
 
 /** Speechify wants a full locale ("de-DE"), not a bare language code. */
@@ -82,7 +84,7 @@ const SPEECHIFY_LOCALES: Record<string, string> = {
 };
 
 export function getSpeechifyModel(lang: string) {
-  return SIMBA_3_LANGUAGES.has(normalizeLanguageCode(lang)) ? "simba-3.0" : "simba-multilingual";
+  return SIMBA_3_LANGUAGES.has(normalizeLanguageCode(lang)) ? "simba-3.0" : "simba-3.5";
 }
 
 /**
@@ -464,8 +466,13 @@ export const GEMINI_TTS_MODEL = "gemini-3.8-flash-tts";
 export const GEMINI_TTS_LITE_MODEL = "gemini-3.8-flash-lite-tts";
 
 /** Short, single utterances use the cheaper model; explicit supported choices win. */
+export function getGeminiTtsSetting(chosen?: string): string {
+  return !chosen || chosen === GEMINI_TTS_LEGACY_CACHE_MODEL ? "auto" : chosen;
+}
+
 export function resolveGeminiTtsModel(text: string, chosen?: string): string {
-  if (chosen && chosen !== "auto" && chosen !== GEMINI_TTS_LEGACY_CACHE_MODEL) return chosen;
+  const setting = getGeminiTtsSetting(chosen);
+  if (setting !== "auto") return setting;
   const trimmed = text.trim();
   return trimmed.length <= 120 && trimmed.split(/\s+/).length <= 16 && !trimmed.includes("\n")
     ? GEMINI_TTS_LITE_MODEL : GEMINI_TTS_MODEL;
