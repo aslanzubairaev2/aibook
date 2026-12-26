@@ -44,8 +44,17 @@ export function normalizeLanguageCode(lang: string) {
   return lang.trim().toLowerCase().split(/[-_]/)[0] || lang;
 }
 
-export function getDeepgramTtsModel(lang: string) {
-  return DEEPGRAM_MODELS[normalizeLanguageCode(lang)] ?? null;
+export function getDeepgramTtsOptions(lang: string): string[] {
+  const language = normalizeLanguageCode(lang);
+  const aura = DEEPGRAM_MODELS[language];
+  return language === "de" ? ["flux-moritz-de", aura] : aura ? [aura] : [];
+}
+export function getDeepgramTtsModel(lang: string, chosen?: string) {
+  const options = getDeepgramTtsOptions(lang);
+  return chosen && options.includes(chosen) ? chosen : options[0] ?? null;
+}
+export function getDeepgramTtsEndpoint(model: string) {
+  return model.startsWith("flux-") ? "https://api.deepgram.com/v2/speak" : "https://api.deepgram.com/v1/speak";
 }
 
 export function isDeepgramTtsSupported(lang: string) {
@@ -254,7 +263,7 @@ export function isOpenAiTtsSupported(_lang: string) {
 // from the account's own library — there is no name to guess at — so it is read
 // from the environment, and looked up from the account when unset.
 
-export const CARTESIA_MODEL = "sonic-3.5";
+export const CARTESIA_MODEL = "sonic-3.6";
 
 /**
  * Cartesia's API is dated, and the date is a pinned choice rather than a knob:
@@ -452,23 +461,19 @@ export function isValidModelRef(model: string) {
  * isVerbatimGeminiTtsModel.
  */
 export const GEMINI_TTS_MODEL = "gemini-3.8-flash-tts";
+export const GEMINI_TTS_LITE_MODEL = "gemini-3.8-flash-lite-tts";
 
-/**
- * The other Gemini speech models, tried when the chosen one runs out of quota.
- *
- * A preview model's free allowance is counted per model, so the second one is
- * a fresh hundred requests rather than the same exhausted bucket — which makes
- * it the right thing to reach for before any of the paid engines. A model id
- * that has since been retired simply 404s and the next one is tried, so a stale
- * entry here costs a round trip and nothing else.
- *
- * The previous default sits first: if a Gemini project hasn't been granted
- * access to the just-released 3.8 model yet, this is the closest fallback.
- */
+/** Short, single utterances use the cheaper model; explicit supported choices win. */
+export function resolveGeminiTtsModel(text: string, chosen?: string): string {
+  if (chosen && chosen !== "auto" && chosen !== GEMINI_TTS_LEGACY_CACHE_MODEL) return chosen;
+  const trimmed = text.trim();
+  return trimmed.length <= 120 && trimmed.split(/\s+/).length <= 16 && !trimmed.includes("\n")
+    ? GEMINI_TTS_LITE_MODEL : GEMINI_TTS_MODEL;
+}
+
+// Keep current siblings only; retired preview cache identities remain readable.
 export const GEMINI_TTS_FALLBACK_MODELS = [
-  "gemini-3.1-flash-tts-preview",
-  "gemini-2.5-flash-preview-tts",
-  "gemini-2.5-pro-preview-tts",
+  GEMINI_TTS_LITE_MODEL,
 ];
 
 export type TtsModelOption = {
@@ -484,7 +489,7 @@ export type TtsModelOption = {
 /** The engines whose model the learner may choose. */
 export function supportsModelChoice(provider: TtsProvider) {
   return provider === "gemini" || provider === "openai"
-    || provider === "cartesia" || provider === "elevenlabs";
+    || provider === "cartesia" || provider === "elevenlabs" || provider === "deepgram";
 }
 
 // ─── How the voices should read ──────────────────────────────────────────────
@@ -573,7 +578,7 @@ export function normalizeTtsProvider(provider: unknown): TtsProvider {
 }
 
 export function getAvailableTtsProviders(lang: string): TtsProvider[] {
-  // Ordered by preference: Gemini (3.8, falling back to 3.1 internally — see
+  // Ordered by preference: Gemini (3.8 Flash and Flash-Lite internally — see
   // GEMINI_TTS_FALLBACK_MODELS), Inworld, ElevenLabs, then the rest. OpenAI is
   // deliberately not offered. The browser's own voice goes last — it is the
   // thing to reach for when every real voice has failed, not the first offer.
@@ -595,7 +600,7 @@ export function getTtsProviderChain(provider: unknown, lang: string): TtsProvide
   const primary = resolveTtsProvider(provider, lang);
   if (primary !== "gemini") return [primary];
 
-  // Gemini 3.8 → 3.1 is handled inside speakWithAutomaticFallback via
+  // Gemini Flash ↔ Flash-Lite is handled inside speakWithAutomaticFallback via
   // GEMINI_TTS_FALLBACK_MODELS before this chain is even consulted. From here:
   // Inworld, then ElevenLabs, then the rest. OpenAI is deliberately excluded.
   const chain: TtsProvider[] = ["gemini"];
@@ -608,7 +613,7 @@ export function getTtsProviderChain(provider: unknown, lang: string): TtsProvide
 
 export function getTtsProviderLabel(provider: TtsProvider) {
   if (provider === "gemini") return "Gemini TTS";
-  if (provider === "deepgram") return "Deepgram Aura";
+  if (provider === "deepgram") return "Deepgram Flux / Aura";
   if (provider === "speechify") return "Speechify Simba";
   if (provider === "inworld") return "Inworld TTS";
   if (provider === "openai") return "OpenAI GPT-4o";

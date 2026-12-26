@@ -15,6 +15,9 @@ import { NextResponse } from "next/server";
 import {
   CARTESIA_MODEL,
   GEMINI_TTS_MODEL,
+  GEMINI_TTS_LITE_MODEL,
+  GEMINI_TTS_LEGACY_CACHE_MODEL,
+  getDeepgramTtsOptions,
   normalizeLanguageCode,
   normalizeTtsProvider,
   type TtsModelOption,
@@ -50,6 +53,7 @@ async function listModels(provider: string, lang: string): Promise<ModelList> {
   if (provider === "openai") return listOpenAiModels();
   if (provider === "gemini") return listGeminiModels();
   if (provider === "cartesia") return listCartesiaModels();
+  if (provider === "deepgram") return { models: getDeepgramTtsOptions(lang).map(id => ({ id, name: id, unverified: true })) };
   // The rest choose their model from the language, so there is nothing to pick.
   return { models: [] };
 }
@@ -158,11 +162,11 @@ async function listGeminiModels(): Promise<ModelList> {
       name: model.displayName || String(model.name ?? "").replace(/^models\//, ""),
       description: model.description,
     }))
-    .filter((model) => /tts/i.test(model.id));
+    .filter((model) => /tts/i.test(model.id) && model.id !== GEMINI_TTS_LEGACY_CACHE_MODEL);
 
   // A key that cannot list still knows the model this app was built against.
   if (models.length === 0) {
-    return { models: [{ id: GEMINI_TTS_MODEL, name: GEMINI_TTS_MODEL, unverified: true }] };
+    return { models: [GEMINI_TTS_MODEL, GEMINI_TTS_LITE_MODEL].map(id => ({ id, name: id, unverified: true })) };
   }
 
   return { models, note: "Цену Gemini через API не отдаёт." };
@@ -176,7 +180,7 @@ async function listGeminiModels(): Promise<ModelList> {
  * has been retired since.
  */
 function listCartesiaModels(): ModelList {
-  const known = [CARTESIA_MODEL, "sonic-3", "sonic-turbo"];
+  const known = [CARTESIA_MODEL, "sonic-3.5", "sonic-3", "sonic-turbo"];
   const models = [...new Set(known)].map((id) => ({ id, name: id, unverified: true }));
   return {
     models,

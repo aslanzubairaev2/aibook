@@ -33,6 +33,8 @@ import {
   teacherInstructions,
   getInworldAuthorizationHeader,
   getDeepgramTtsModel,
+  getDeepgramTtsEndpoint,
+  resolveGeminiTtsModel,
   getSpeechifyLocale,
   getSpeechifyModel,
   getTtsProviderChain,
@@ -178,7 +180,7 @@ export async function POST(req: Request) {
     }
 
     if (provider === "deepgram") {
-      const model = getDeepgramTtsModel(lang);
+      const model = getDeepgramTtsModel(lang, chosenModel);
 
       if (!model) {
         return NextResponse.json({ error: "Deepgram TTS does not support this language" }, { status: 400 });
@@ -209,7 +211,7 @@ export async function POST(req: Request) {
       ? chosenVoice
       : "Algenib";
 
-    const geminiModel = chosenModel || GEMINI_TTS_MODEL;
+    const geminiModel = resolveGeminiTtsModel(text, chosenModel);
     const geminiCacheKey = geminiTtsCacheKey(geminiModel, voiceName);
 
     // 1. Check database cache
@@ -1173,7 +1175,7 @@ async function speakWithDeepgram(text: string, lang: string, fresh: boolean, mod
   const cachedAudio = fresh ? null : await sbGetCachedTts(text, language, model, [], cacheScope);
   if (cachedAudio) return { audioBase64: cachedAudio, source: "db_cache" };
 
-  const url = new URL("https://api.deepgram.com/v1/speak");
+  const url = new URL(getDeepgramTtsEndpoint(model));
   url.searchParams.set("model", model);
   url.searchParams.set("encoding", "linear16");
   url.searchParams.set("sample_rate", String(DEEPGRAM_TTS_SAMPLE_RATE));

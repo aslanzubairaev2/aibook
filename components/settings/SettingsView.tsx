@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IntegrationStatus } from "./IntegrationStatus";
 import { AI_CONFIG, SUPPORTED_LANGUAGES } from "@/lib/config";
 import { 
   saveLocalProfile, 
@@ -233,11 +234,12 @@ export function SettingsView({ profile, onProfileChange, onNavigate }: Props) {
   // An engine's stored model may not be one it still offers; fall back to
   // whatever the provider named first rather than showing an empty box.
   const storedModel = profile.ttsModels?.[activeProvider];
-  const selectedModel = models.some((m) => m.id === storedModel) ? storedModel! : models[0]?.id ?? "";
+  const selectedModel = models.some((m) => m.id === storedModel) ? storedModel! : activeProvider === "gemini" ? "auto" : models[0]?.id ?? "";
 
   /** Remember the model for this engine, and let the sample prove the change. */
   async function setModel(modelId: string) {
     const ttsModels = { ...profile.ttsModels, [activeProvider]: modelId };
+    if (modelId === "auto") delete ttsModels[activeProvider];
     const updated: UserProfile = { ...profile, ttsModels };
     saveLocalProfile(updated);
     onProfileChange(updated);
@@ -539,6 +541,7 @@ export function SettingsView({ profile, onProfileChange, onNavigate }: Props) {
               disabled={modelsLoading || models.length === 0}
               onChange={(e) => void setModel(e.target.value)}
             >
+              {activeProvider === "gemini" && <option value="auto">Auto (Flash-Lite / Flash)</option>}
               {models.length === 0 && <option value="">—</option>}
               {models.map((model) => (
                 <option key={model.id} value={model.id}>
@@ -595,6 +598,7 @@ export function SettingsView({ profile, onProfileChange, onNavigate }: Props) {
         )}
       </div>
 
+      {user && <IntegrationStatus />}
       {/* Info */}
       <p className="setting-section-title">О приложении</p>
       <div className="settings-list" style={{ marginBottom: 24 }}>

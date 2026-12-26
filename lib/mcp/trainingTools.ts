@@ -1,6 +1,6 @@
 // MCP tools for the history of trainer answers: what was actually answered,
 // when, and how — articles, verb forms, conjugations, translations — as
-// opposed to get_progress, which reads the SM-2 schedule of the deck.
+// opposed to get_progress, which reads the FSRS schedule of the deck.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { CHECKS, OUTCOMES, TRAINERS } from "@/lib/training/events";

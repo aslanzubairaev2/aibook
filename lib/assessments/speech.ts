@@ -17,6 +17,7 @@ import { createHash } from "node:crypto";
 import {
   GEMINI_TTS_FALLBACK_MODELS,
   GEMINI_TTS_MODEL,
+  GEMINI_TTS_LEGACY_CACHE_MODEL,
   getGeminiTtsLanguageCode,
   getLanguageName,
   isVerbatimGeminiTtsModel,
@@ -31,7 +32,8 @@ const LINE_GAP_MS = 450;
 const MULTI_SPEAKER_LIMIT = 2;
 
 export function assessmentTtsModels(): string[] {
-  const preferred = (process.env.ASSESSMENT_TTS_MODEL || "").trim() || GEMINI_TTS_MODEL;
+  const configured = (process.env.ASSESSMENT_TTS_MODEL || "").trim();
+  const preferred = configured && configured !== GEMINI_TTS_LEGACY_CACHE_MODEL ? configured : GEMINI_TTS_MODEL;
   return [preferred, GEMINI_TTS_MODEL, ...GEMINI_TTS_FALLBACK_MODELS]
     .filter((m, i, all) => m && all.indexOf(m) === i);
 }

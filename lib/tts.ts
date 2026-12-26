@@ -7,6 +7,7 @@ import {
   GEMINI_TTS_MODEL,
   geminiSpeechStyleVersion,
   getDeepgramTtsModel,
+  resolveGeminiTtsModel,
   isCartesiaTtsSupported,
   isElevenLabsTtsSupported,
   getSpeechifyModel,
@@ -299,7 +300,7 @@ function voiceKeyFor(provider: string, lang: string): string {
   const chosen = chosenVoiceFor(provider);
   if (chosen) return chosen;
 
-  if (provider === "deepgram") return getDeepgramTtsModel(lang) ?? "default";
+  if (provider === "deepgram") return getDeepgramTtsModel(lang, chosenModelFor(provider)) ?? "default";
   if (provider === "speechify") return getSpeechifyModel(lang);
   if (provider === "inworld") return INWORLD_MODEL;
   if (provider === "openai") return OPENAI_TTS_MODEL;
@@ -330,7 +331,9 @@ export function ttsCacheKey(text: string, provider: string, lang: string, cacheS
   // there first, indistinguishably from any later default. GEMINI_TTS_MODEL is
   // what the server actually uses when no model was chosen, so that is what
   // goes in the key too.
-  const model = chosenModelFor(provider) ?? (provider === "gemini" ? GEMINI_TTS_MODEL : undefined);
+  const chosen = chosenModelFor(provider);
+  const model = provider === "gemini" ? resolveGeminiTtsModel(text, chosen)
+    : provider === "deepgram" ? undefined : chosen;
   const engine = model ? `${provider}-${model}` : provider;
   // And so does the direction, for the engines that take one — but only those.
   // The rest make the same sound they always did, and expiring their recordings

@@ -302,3 +302,17 @@ test("only the engines that take direction expire on a style change", () => {
   assert.equal(isPromptDirectedTts("cartesia"), false);
   assert.equal(isPromptDirectedTts("elevenlabs"), false);
 });
+
+
+test("automatic Gemini routing and Deepgram model isolation", async () => {
+  const { resolveGeminiTtsModel, GEMINI_TTS_MODEL, GEMINI_TTS_LITE_MODEL, GEMINI_TTS_FALLBACK_MODELS, getDeepgramTtsModel, getDeepgramTtsEndpoint } = await import("./ttsProviders.ts");
+  assert.equal(resolveGeminiTtsModel("ihrem Bruder"), GEMINI_TTS_LITE_MODEL);
+  assert.equal(resolveGeminiTtsModel("Ein langer Text. ".repeat(20)), GEMINI_TTS_MODEL);
+  assert.equal(resolveGeminiTtsModel("Hallo", GEMINI_TTS_MODEL), GEMINI_TTS_MODEL);
+  assert.equal(resolveGeminiTtsModel("Hallo", "gemini-3.1-flash-tts-preview"), GEMINI_TTS_LITE_MODEL);
+  assert.deepEqual(GEMINI_TTS_FALLBACK_MODELS, [GEMINI_TTS_LITE_MODEL]);
+  assert.equal(getDeepgramTtsModel("de-DE"), "flux-moritz-de");
+  assert.equal(getDeepgramTtsModel("de-DE", "aura-2-julius-de"), "aura-2-julius-de");
+  assert.match(getDeepgramTtsEndpoint("flux-moritz-de"), /v2\/speak$/);
+  assert.match(getDeepgramTtsEndpoint("aura-2-julius-de"), /v1\/speak$/);
+});

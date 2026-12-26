@@ -86,7 +86,7 @@ const {
   ttsCacheKey,
 } = await import("./tts.ts");
 const { saveLocalProfile } = await import("./db/local.ts");
-const { GEMINI_TTS_MODEL } = await import("./ttsProviders.ts");
+const { GEMINI_TTS_LITE_MODEL } = await import("./ttsProviders.ts");
 
 /** Let the prefetches started without awaiting actually reach the network. */
 async function settle() {
@@ -202,7 +202,7 @@ test("switching the chosen voice does not play the previous one back", async () 
 
 test("the cache key names Gemini's actual default model, not a bare 'gemini' bucket", () => {
   useProvider("gemini");
-  assert.match(ttsCacheKey("Hallo", "gemini", "de"), new RegExp(`^tts-gemini-${GEMINI_TTS_MODEL}\\b`));
+  assert.match(ttsCacheKey("Hallo", "gemini", "de"), new RegExp(`^tts-gemini-${GEMINI_TTS_LITE_MODEL}\\b`));
 });
 
 test("choosing a model in Settings still overrides the app's default in the key", () => {
@@ -446,7 +446,7 @@ test("an engine that takes no direction keeps the recordings it had", async () =
   const server: Server = { calls: 0, reply: () => ({ audioBase64: SILENCE, provider: "deepgram" }) };
   serve(server);
 
-  seedCache("tts-deepgram-aura-2-julius-de-de-Guten%20Tag!");
+  seedCache("tts-deepgram-flux-moritz-de-de-Guten%20Tag!");
   await speak("Guten Tag!", "de");
 
   assert.equal(server.calls, 0);
