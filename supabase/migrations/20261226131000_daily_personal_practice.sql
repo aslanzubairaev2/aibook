@@ -13,6 +13,7 @@ create table if not exists public.daily_practice_attempts (
   focus text not null,
   day date not null,
   slot integer not null check (slot in (0,1)),
+  response_mode text not null default 'written' check (response_mode in ('written','quick')),
   outcome text not null check (outcome in ('correct','incorrect','assisted','technical')),
   created_at timestamptz not null default now(),
   primary key(user_id, day, focus, slot)

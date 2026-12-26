@@ -34,3 +34,27 @@ export function exercise(focus: Focus, day: string, slot: number) {
   const [prompt, answer] = items[idx];
   return {focus,slot,prompt,answer};
 }
+
+// Choice is recognition practice, never evidence of independent production.
+export function choiceOptions(focus:Focus, day:string, slot:number):string[] | null {
+  const {answer}=exercise(focus,day,slot);
+  let alternatives:string[];
+  if(focus==="reflexive") alternatives=["mich","dich","sich","uns","euch"];
+  else if(focus==="personal_pronouns") alternatives=["ihn","ihm","ihr","dich","euch","uns","sie"];
+  else if(focus==="prepositions") alternatives=["auf","mit","über","zum","bei","nach"];
+  else if(focus==="sein_past") alternatives=["war","waren","warst","wart"];
+  else if(focus.startsWith("possessive_")||focus==="verb_case"){
+    const match=answer.match(/^(?:(mit|zu) )?(\S+) (.+)$/);
+    if(!match)return null;
+    const [,prep,determiner,noun]=match;
+    const stem=determiner.match(/^(mein|dein|sein|ihr|unser|eur|euer)/)?.[0];
+    if(!stem)return null;
+    const forms=stem==="eur"||stem==="euer"?["euer","eure","euren","eurem","eurer"]:[stem,stem+"e",stem+"en",stem+"em",stem+"er"];
+    alternatives=forms.map(form=>[prep,form,noun].filter(Boolean).join(" "));
+  } else return null;
+  const seed=Math.floor(Date.parse(day+"T00:00:00Z")/86400000)+slot;
+  const distractors=alternatives.filter(x=>normalizeAnswer(x)!==normalizeAnswer(answer));
+  const options=[answer,...Array.from({length:Math.min(3,distractors.length)},(_,i)=>distractors[((seed+i)%distractors.length+distractors.length)%distractors.length])];
+  const shift=((seed%options.length)+options.length)%options.length;
+  return [...options.slice(shift),...options.slice(0,shift)];
+}

@@ -13,3 +13,10 @@
 - полный lint/build/typecheck и MCP registry: см. интеграционную проверку корневого агента; Windows node_modules базовой рабочей копии не содержит ts-fsrs. Не выдавать непроверенное за пройденное.
 ## Preview
 Не создан. Миграция должна быть применена только после отдельного решения пользователя.
+
+
+## Follow-up verification
+- Optional quick choice for possessives, case government, reflexives, personal pronouns, prepositions and sein-past; checked distractors use fixed pronoun or inflection sets; other groups retain written practice. The server validates choices and stores response_mode separately. Recognition can never advance the independent-production schedule. No answer index in plan.
+- Evidence priority decays over 30 days; newer same-day lesson/error after completing a focus resets the next-day review. A new focus can fill a not-yet-attempted group immediately. Four groups/eight tasks/day remain the hard cap; completed or started groups are stable and cannot be displaced. Refresh after feedback or reload to fetch newer lessons. If already at cap, the remaining task comes tomorrow.
+- Teacher observations select a focus from the checked catalogue, not arbitrary generated exercises or exact drill IDs. Variants rotate by date. This is a bounded initial integration, not all modules or a full learner-model or speech assessment.
+- Focused tests: 7/7 passed, including recognition accounting and late evidence reset. No live database migration applied.
