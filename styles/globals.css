@@ -793,6 +793,12 @@ textarea,
 .daily-practice .asm-block { min-height: 44px; white-space: normal; color: var(--surface-dim); }
 .daily-practice .asm-block.is-active { color: var(--accent-bright); }
 .daily-practice .asm-input { min-width: 0; min-height: 44px; }
+.daily-practice-voice { display: grid; gap: 7px; min-width: 0; }
+.daily-practice-voice-input { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 8px; align-items: center; }
+.daily-practice-mic.asm-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--accent); background: var(--bg-secondary); }
+.daily-practice-mic.asm-btn.is-listening { background: var(--accent-glow); border-color: var(--accent); color: var(--accent-bright); }
+.daily-practice-voice-status { font-size: 13px; line-height: 1.4; color: var(--surface-dim); overflow-wrap: anywhere; }
+.daily-practice-voice-status.is-error { color: var(--red); }
 .daily-practice .asm-option { min-height: 44px; overflow-wrap: anywhere; }
 .daily-practice .asm-item-actions { margin-top: 0; }
 .daily-practice .asm-btn { min-height: 44px; justify-content: center; }

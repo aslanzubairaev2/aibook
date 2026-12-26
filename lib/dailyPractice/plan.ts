@@ -1,7 +1,8 @@
 import { FOCUS, isFocus, type Focus, exercise, choiceOptions } from "./catalog";
 export type Observation = {focus:Focus; independent_errors:number; assisted:number; corrections:number; technical:number; independent_correct:number};
 export type Lesson = {lesson_day:string; created_at?:string; observations:Observation[]};
-export type Attempt = {focus:Focus; day:string; slot:number; created_at?:string; response_mode?:"written"|"quick"; outcome:"correct"|"incorrect"|"assisted"|"technical"};
+export type DailyResponseMode = "written"|"quick"|"voice";
+export type Attempt = {focus:Focus; day:string; slot:number; created_at?:string; response_mode?:DailyResponseMode; outcome:"correct"|"incorrect"|"assisted"|"technical"};
 export type EventEvidence = {local_date:string; occurred_at?:string; trainer:string; checks:string; form?:string|null; outcome:string; attempt_no:number; hint_used:boolean; answer_shown:boolean; meta:Record<string,unknown>};
 export const addDays=(s:string,n:number)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 export function eventFocus(e:EventEvidence):Focus | null {

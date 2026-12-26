@@ -30,7 +30,7 @@ export async function answerTask(admin:SupabaseClient,userId:string,today:string
   if(!item)throw new Error("Task is not in today's plan");
   const expected=exercise(focus,today,slot).answer;
   const response_mode=args.response_mode??"written";
-  if(response_mode!=="written"&&response_mode!=="quick")throw new Error("Invalid response mode");
+  if(response_mode!=="written"&&response_mode!=="quick"&&response_mode!=="voice")throw new Error("Invalid response mode");
   if(response_mode==="quick"&&args.assisted!==true&&!choiceOptions(focus,today,slot)?.includes(answer))throw new Error("Invalid choice");
   if(item.outcome)return {outcome:item.outcome,expected,response_mode:item.response_mode??"written"};
   const outcome=args.assisted===true?"assisted":normalizeAnswer(answer)===normalizeAnswer(expected)?"correct":"incorrect";
