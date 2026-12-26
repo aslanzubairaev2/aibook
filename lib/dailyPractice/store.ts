@@ -5,9 +5,11 @@ import { addDays, dailyPlan, parseLesson, type Lesson, type Attempt, type EventE
 export function todayInZone(zone:unknown){return dayInZone(typeof zone==="string"?zone:"Europe/Berlin")}
 export async function recordLesson(admin:SupabaseClient,userId:string,args:Record<string,unknown>){
   const lesson=parseLesson(args,todayInZone(args.time_zone));
-  const {error}=await admin.from("daily_practice_lessons").upsert({...lesson,user_id:userId},{onConflict:"user_id,client_key",ignoreDuplicates:true});
+  const {data:inserted,error}=await admin.from("daily_practice_lessons").upsert({...lesson,user_id:userId},{onConflict:"user_id,client_key",ignoreDuplicates:true}).select("client_key");
   if(error)throw new Error("Cannot save lesson observations: "+error.message);
-  return {recorded:true, client_key:lesson.client_key, lesson_day:lesson.lesson_day, focus:lesson.observations.map(o=>o.focus)};
+  const {data:saved,error:readError}=await admin.from("daily_practice_lessons").select("client_key,lesson_day,observations").eq("user_id",userId).eq("client_key",lesson.client_key).single();
+  if(readError)throw new Error("Cannot verify lesson observations");
+  return {recorded:true, duplicate:!inserted?.length, client_key:saved.client_key, lesson_day:saved.lesson_day, observations:saved.observations};
 }
 export async function getPlan(admin:SupabaseClient,userId:string,today:string){
   const [l,e,a]=await Promise.all([
