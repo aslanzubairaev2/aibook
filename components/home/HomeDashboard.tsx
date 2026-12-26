@@ -2,6 +2,7 @@
 
 import { ChevronRight, Languages, Phone } from "lucide-react";
 import { TestsList } from "@/components/assessment/TestsList";
+import { DailyPractice } from "@/components/home/DailyPractice";
 import { TodayPlan } from "@/components/home/TodayPlan";
 import type { TodayTrainer } from "@/lib/today";
 import type { Book, Flashcard, UserProfile } from "@/lib/types";
@@ -34,6 +35,10 @@ export function HomeDashboard({ cards, books, profile, progressRevision, onOpenT
         </button>
       </header>
 
+      {profile.targetLanguage === "de" && profile.nativeLanguage === "ru" && <DailyPractice />}
+
+      <details className="daily-practice-extra" open={profile.targetLanguage !== "de" || profile.nativeLanguage !== "ru"}>
+        <summary style={{cursor:"pointer",marginBottom:12}}>Все тренажёры и карточки</summary>
       <TodayPlan
         cards={cards}
         books={books}
@@ -42,6 +47,8 @@ export function HomeDashboard({ cards, books, profile, progressRevision, onOpenT
         onOpenTrainer={onOpenTrainer}
         onOpenBook={onOpenBook}
       />
+
+      </details>
 
       <button className="live-translate-home-card" onClick={onOpenLiveTranslate} type="button">
         <span className="live-translate-home-icon">

@@ -23,6 +23,12 @@ export type CapabilityArea = {
 
 export const CAPABILITY_AREAS: CapabilityArea[] = [
   {
+    area: "Daily personal practice",
+    summary: "After a real lesson, submit_daily_lesson stores only structured observed errors and different kinds of evidence. A bounded home practice queue uses recent trainer errors and teacher observations, with repeated retrieval over days. Get_daily_practice reads the current queue. No deck resets; do not record agent test activity as student data.",
+    tools: ["submit_daily_lesson", "get_daily_practice"],
+    say: ["Что повторить сегодня?", "Закрепи ошибки после урока"],
+  },
+  {
     area: "Overview & discovery",
     summary:
       "Where to start. get_overview is the learner's state in one call — languages, deck size, dictionary size, lessons, reading progress. get_capabilities is this map, if you need it again mid-conversation. get_action_history is what this connection has actually changed so far — every add/create/update/delete call, most recent first — useful for checking what you already did before doing it again, or for showing the learner an audit trail.",
