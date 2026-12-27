@@ -742,3 +742,20 @@ test("a forgotten word comes back at most twice in one session", async () => {
   assert.equal(second?.relearnCount, 2);
   assert.equal(relearnAfterGrade(second!, 1), null, "the third miss waits for tomorrow");
 });
+
+test("new only counts unseen directions even alongside overdue or answered siblings", () => {
+  const cards = [
+    scheduled({ id: "due", status: "review", repetitions: 2 }),
+    scheduled({ id: "today", status: "learning", lastReviewedAt: NOW.toISOString() }),
+    scheduled({ id: "legacy", lastReviewedAt: "2026-08-12T00:00:00Z" }),
+    scheduled({ id: "fresh" }),
+  ];
+  const selection = { status: "new" as const, type: "all" as const, variants: ["forward", "reverse"] as TrainVariant[], heldNew: new Set(["fresh"]) };
+  const map = { legacy: { reverse: variant(NOW.toISOString()) } };
+  const queue = buildTrainQueue(cards, selection, map, TODAY_END);
+  assert.deepEqual(queue.map(({card, variant}) => [card.id, variant]), [
+    ["due", "reverse"], ["today", "reverse"], ["fresh", "forward"],
+  ]);
+  assert.equal(countTrainCandidates(cards, selection, map, TODAY_END).byStatus.new, queue.length);
+  assert.deepEqual(buildTrainQueue(cards, { ...selection, variants: ["forward"] }, map, TODAY_END).map(i => i.card.id), ["fresh"]);
+});

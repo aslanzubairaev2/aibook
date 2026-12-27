@@ -75,7 +75,7 @@ export function difficultyFromSm2(easeFactor: number, lapses: number): number {
   return clamp(5 + Math.max(0, 2.5 - ease) * 7 + Math.min(lapses, 4), 1, 10);
 }
 
-function isFresh(p: MemoryProgress): boolean {
+export function isFresh(p: MemoryProgress): boolean {
   return p.status === "new" && !p.lastReviewedAt && (p.stability ?? null) === null;
 }
 

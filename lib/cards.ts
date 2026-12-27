@@ -1,5 +1,5 @@
 import { CEFR_LEVELS, type CardFilters, type CardSkillState, type CardVariantState, type CefrFilterMode, type CefrLevel, type Flashcard, type LearningItemType, type PackSort, type PackTraining, type SkillProgress, type TrainVariant } from "@/lib/types";
-import { isStrugglingMemory } from "@/lib/srs/fsrs";
+import { isFresh, isStrugglingMemory } from "@/lib/srs/fsrs";
 
 export const ALL_TRAIN_VARIANTS: TrainVariant[] = ["forward", "reverse", "audio"];
 
@@ -645,7 +645,7 @@ export function todaysDirection(card: Flashcard, variantProgress: VariantProgres
  * a word answered earlier today. Only the scheduled day holds them back.
  */
 function buriesAnsweredToday(selection: { ignoreSchedule?: boolean; status: TrainStatus }): boolean {
-  return !selection.ignoreSchedule && selection.status !== "hard";
+  return !selection.ignoreSchedule && selection.status !== "hard" && selection.status !== "new";
 }
 
 export type TrainSelection = {
@@ -677,12 +677,17 @@ export type TrainSelection = {
   ignoreSchedule?: boolean;
 };
 
+function isUntrained(p: VariantProgress): boolean {
+  return isFresh(p) && !p.repetitions && !p.lapses;
+}
+
 function matchesTrainStatus(
   p: VariantProgress,
   selection: TrainStatus,
   due: boolean,
   ignoreSchedule = false,
 ): boolean {
+  if (selection === "new") return isUntrained(p);
   if (selection === "hard") return isHardProgress(p);
   if (!due && !ignoreSchedule) return false;
   return selection === "all" || p.status === selection;
@@ -780,12 +785,15 @@ export function countTrainCandidates(
 
     if (typeMatches) {
       if (hardElsewhere || pick(isHardProgress, false)) counts.byStatus.hard += 1;
+      // A due forward prompt and an unseen reverse prompt can both qualify.
+      if (pick(isUntrained, false)) counts.byStatus.new += 1;
       const dueVariant = pick((p) => isVariantDue(p, todayEndMs), true);
       if (dueVariant) {
         // «Все статусы» is the scheduled session, which leaves the words over
         // today's limit out; the «Новые» chip still counts every one of them.
         if (!selection.heldNew?.has(card.id)) counts.byStatus.all += 1;
-        counts.byStatus[progress.get(dueVariant)!.status] += 1;
+        const status = progress.get(dueVariant)!.status;
+        if (status !== "new") counts.byStatus[status] += 1;
       }
     }
     if (holdsBackNew(selection) && selection.heldNew?.has(card.id)) continue;

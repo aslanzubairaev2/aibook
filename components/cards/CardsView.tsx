@@ -300,7 +300,7 @@ export function CardsView({ cards, initialTab, trainBatch, progressRevision = 0,
     if (sessionRestoredRef.current) return;
     // A batch session was just started deliberately; restoring the previous
     // one over it would drop the learner back into unrelated cards.
-    if (arrivedForBatch) return;
+    if (arrivedForBatch || trainStatus === "new") return;
     if (dueCards.length === 0) return;
     const saved = getSrsSession();
     if (saved && saved.reviewedIds.length > 0) {
@@ -745,11 +745,18 @@ export function CardsView({ cards, initialTab, trainBatch, progressRevision = 0,
     const nextReviewedIds = [...reviewedIds, card.id];
     const nextIndex = currentTrainIndex + 1;
     setReviewedIds(nextReviewedIds);
-    saveSrsSession(nextReviewedIds, nextIndex);
+    if (trainStatus !== "new") saveSrsSession(nextReviewedIds, nextIndex);
 
     setIsFlipped(false);
     setTimeout(() => setCurrentTrainIndex(nextIndex), 250);
   };
+
+  function toggleNewOnly() {
+    const saved = batch ? initialFilters.trainStatus : profile.cardFilters?.trainStatus ?? "all";
+    const next = trainStatus === "new" ? (saved === "new" ? "all" : saved) : "new";
+    setTrainStatus(next);
+    startTrainingSession(next, trainFilter, trainVariants);
+  }
 
   const restartTraining = () => startTrainingSession(trainStatus, trainFilter, trainVariants);
 
@@ -1817,6 +1824,20 @@ export function CardsView({ cards, initialTab, trainBatch, progressRevision = 0,
             </div>
           )}
 
+          {trainMode === "recognize" && (
+            <div className="srs-dir-row">
+              <button
+                type="button"
+                className={trainStatus === "new" ? "srs-dir-chip active" : "srs-dir-chip"}
+                style={{ minHeight: 44 }}
+                aria-pressed={trainStatus === "new"}
+                onClick={toggleNewOnly}
+              >
+                Только новые · {trainCounts.byStatus.new}
+              </button>
+            </div>
+          )}
+
           {trainMode === "active" ? (
             <ProductiveTrainer
               cards={trainCards}
@@ -1982,7 +2003,12 @@ export function CardsView({ cards, initialTab, trainBatch, progressRevision = 0,
           )}
 
           {trainQueue.length === 0 ? (
-            dueCards.length === 0 && trainStatus !== "hard" ? (
+            trainStatus === "new" ? (
+              <div className="empty-state">
+                <h3>Новых карточек нет</h3>
+                <p>Смените направление или отключите «Только новые».</p>
+              </div>
+            ) : dueCards.length === 0 && trainStatus !== "hard" ? (
               <div className="empty-state">
                 <CheckCircle2 size={44} style={{ color: "var(--green)" }} />
                 <strong>Нечего повторять!</strong>
@@ -2111,9 +2137,9 @@ export function CardsView({ cards, initialTab, trainBatch, progressRevision = 0,
                   <Play size={14} fill="currentColor" style={{ marginRight: 6 }} /> Продолжить обычную тренировку
                 </button>
               )}
-              <button className="secondary-btn" style={{ marginTop: 12 }} onClick={drillAgain} type="button">
+              {trainStatus !== "new" && <button className="secondary-btn" style={{ marginTop: 12 }} onClick={drillAgain} type="button">
                 <RotateCcw size={14} /> {batch ? "Пройти пачку заново" : "Начать заново"}
-              </button>
+              </button>}
               {/* Which is the point of a first pass: the same material, in the
                   other direction, straight away. */}
               <div className="srs-dir-row" style={{ marginTop: 12 }}>
